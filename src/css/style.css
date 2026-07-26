@@ -151,11 +151,16 @@ h1{
 }
 
 .socials{
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   justify-content: center;
   gap: 16px;
 }
-
+@media (min-width: 320px) {
+    .socials{
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+}
 .social{
   width: 58px;
   height: 58px;
