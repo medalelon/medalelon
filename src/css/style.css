@@ -1,0 +1,207 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  /* Mélyebb, prémiumabb radiális háttérátmenet */
+  background: radial-gradient(circle at center, #383c48 0%, #1e2128 100%);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  color: #ffffff;
+  padding: 40px 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card{
+  position: relative; /* Szükséges a jobb felső sarokban lévő jelvény miatt */
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 44px 24px 30px 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+/* Számláló Jelvény (Badge) a jobb felső sarokban */
+.craft-badge{
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(184, 115, 51, 0.15);
+  border: 1px solid rgba(184, 115, 51, 0.4);
+  color: #ca8749;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(5px);
+}
+
+.craft-badge i{
+  font-size: 11px;
+}
+
+.logo{
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  margin-top: 10px;
+  margin-bottom: 22px;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover{
+  transform: scale(1.03);
+}
+
+h1{
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.subtitle{
+  font-size: 15px;
+  color: #d1d5db;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  font-weight: 300;
+}
+
+.subtitle strong {
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* YouTube videó tároló (16:9 fekvő) */
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Meska Gomb stílusok */
+.mainButton{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #b87333 0%, #ca8749 100%);
+  padding: 18px 24px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 22px rgba(184, 115, 51, 0.35);
+  overflow: hidden;
+}
+
+.mainButton:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(184, 115, 51, 0.5);
+  background: linear-gradient(135deg, #ca8749 0%, #d99658 100%);
+}
+
+.mainButton:active{
+  transform: translateY(-1px);
+}
+
+.socialTitle{
+  margin-top: 36px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.socials{
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.social{
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 24px;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.social:hover{
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+.youtube{ background: #ff0000; }
+.facebook{ background: #1877F2; }
+.instagram{ background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); }
+.messenger{ background: #0084ff; }
+
+/* Lábléc elemei */
+.divider{
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 36px 0 24px 0;
+}
+
+.footer{
+  font-size: 12px;
+  color: #8a8f99;
+  line-height: 1.8;
+}
+
+.footer .tagline{
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  color: #b3b7bf;
+  margin-bottom: 6px;
+}
+
+.footer .copyright{
+  font-size: 11px;
+  color: #6b7280;
+}
