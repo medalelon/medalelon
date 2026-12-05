@@ -1,0 +1,1837 @@
+/* cormorant-garamond-500 - latin */
+@font-face {
+  font-display: block; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/cormorant-garamond-v21-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* cormorant-garamond-600 - latin */
+@font-face {
+  font-display: block; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  src: url('fonts/cormorant-garamond-v21-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* cormorant-garamond-700 - latin */
+@font-face {
+  font-display: block; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  src: url('fonts/cormorant-garamond-v21-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+
+
+
+/* montserrat-regular - latin */
+@font-face {
+  font-display: block; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/montserrat-v31-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* montserrat-500 - latin */
+@font-face {
+  font-display: block; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500;
+  src: url('fonts/montserrat-v31-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* montserrat-600 - latin */
+@font-face {
+  font-display: block; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  src: url('fonts/montserrat-v31-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+/* SZÍNEK ÉS BEÁLLÍTÁSOK */
+:root {
+  --black: #0d0b09;
+  --paper: #eee8df;
+  --text: #30261f;
+  --text-muted: #776b61;
+  --text-faint: #665e56;
+  --white: #ffffff;
+  --gold: #c4a27e;
+  --gold-hover: #d0a980;
+  --gold-button: #ad8056;
+  --gold-dark: #886947;
+  --gold-border: #9c7959;
+  --surface-light: #f5f0e9;
+  --surface-beige: #e3d9cd;
+  --surface-card: #fcfbfa;
+  --row-hover: #f4efe9;
+  --line-light: #e5e0db;
+  --line-beige: #d9d0c5;
+  --dark-section: #17110d;
+  --dark-contact: #2a1c13;
+  --dark-input: #181512;
+  --line-dark: #28231e;
+  --line-input: #383028;
+  --light-text: #eeeeee;
+  --text-on-dark: #ddd2c8;
+  --text-soft-dark: #cfc3b9;
+  --text-muted-dark: #a79a8e;
+  --text-dim-dark: #93877d;
+  --faq-accent: #bd7514;
+  --faq-accent-dark: #8f560e;
+  --max: 1380px;
+}
+
+/* ALAPOK */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: Montserrat, Arial, sans-serif;
+  font-size: 14px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* FEJLÉC ÉS MENÜ */
+.site-header {
+  height: 82px;
+  background: var(--black);
+  color: var(--light-text);
+  display: flex;
+  align-items: center;
+  padding: 0 5.5%;
+  gap: 40px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(255, 255, 255, .05);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 300px;
+}
+
+.brand strong {
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 5px;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.brand small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-top: -2px;
+  color: var(--gold);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex: 1;
+}
+
+.nav a {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--light-text);
+  white-space: nowrap;
+}
+
+.nav a:hover,
+.nav a.active { color: var(--gold); }
+
+.socials {
+  display: flex;
+  gap: 20px;
+  font-size: 22px;
+}
+
+.socials a:hover { color: var(--gold); }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: var(--white);
+  font-size: 25px;
+}
+
+/* HERO */
+.hero {
+  min-height: 500px;
+  background:
+    linear-gradient(90deg,
+      rgba(11, 8, 6, .96) 0%,
+      rgba(18, 11, 7, .78) 38%,
+      rgba(18, 10, 6, .18) 72%,
+      rgba(0, 0, 0, .25)),
+    url("/images/gyuru-5.jpg") center/cover;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+}
+
+.hero-content {
+  width: min(560px, 90%);
+  margin-left: 10%;
+  padding: 65px 0;
+}
+
+.eyebrow {
+  color: var(--gold-button);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+
+.eyebrow.dark { color: var(--gold-dark); }
+
+.hero h1 {
+  font: 600 clamp(60px, 6vw, 86px) / .85 "Cormorant Garamond", serif;
+  letter-spacing: 5px;
+  margin: 0;
+}
+
+.hero-subtitle {
+  font: 500 18px "Cormorant Garamond", serif;
+  letter-spacing: 4px;
+  margin: 22px 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero-subtitle span {
+  width: 50px;
+  height: 1px;
+  background: var(--gold-border);
+}
+
+.hero-text {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 450px;
+  color: var(--text-soft-dark);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding: 15px 24px;
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .7px;
+}
+
+.button b {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.button-primary {
+  background: var(--gold-button);
+  color: var(--white);
+}
+
+.button-primary:hover { background: var(--gold-hover); }
+
+.button-outline {
+  border: 1px solid var(--gold-border);
+  color: var(--light-text);
+}
+
+.button-outline:hover { background: rgba(255, 255, 255, .08); }
+
+/* SZEKCIÓK ÉS TERMÉKRÁCS */
+.section {
+  max-width: var(--max);
+  margin: auto;
+  padding: 70px 6%;
+}
+
+.products { background: var(--paper); }
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font: 600 38px "Cormorant Garamond", serif;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-heading > a {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.product-image {
+  aspect-ratio: 1 / 1;
+  background-position: center;
+  background-size: cover;
+}
+
+.product-card h3 {
+  font: 600 18px "Cormorant Garamond", serif;
+  text-transform: uppercase;
+  margin: 13px 0 4px;
+}
+
+.product-card p {
+  font-size: 10px;
+  margin: 0 0 12px;
+  color: var(--text-muted);
+}
+
+.product-card > strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* RÓLAM */
+.split-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--dark-section);
+  color: var(--light-text);
+  min-height: 470px;
+}
+
+.about-photo {
+  background: var(--dark-input) url("/images-about.jpg") center/cover;
+  min-height: 450px;
+}
+
+.about-copy {
+  padding: 75px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-copy h2 {
+  font: 600 43px / 1.05 "Cormorant Garamond", serif;
+  margin: 0 0 24px;
+}
+
+.about-copy p {
+  max-width: 500px;
+  line-height: 1.8;
+  color: var(--text-soft-dark);
+  margin: 0 0 14px;
+}
+
+.text-button {
+  display: inline-flex;
+  gap: 30px;
+  border: 1px solid var(--gold-border);
+  padding: 13px 20px;
+  width: max-content;
+  margin-top: 20px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.text-button:hover { background: var(--dark-contact); }
+
+/* INFÓ RÁCS */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.info-grid article {
+  padding: 70px 10%;
+  min-height: 280px;
+}
+
+.info-grid article:first-child { background: var(--paper); }
+
+.info-grid article:last-child { background: var(--surface-beige); }
+
+.info-grid h2 {
+  font: 600 35px / 1.05 "Cormorant Garamond", serif;
+  margin: 0 0 16px;
+}
+
+.info-grid p:not(.eyebrow) {
+  line-height: 1.75;
+  color: var(--text-muted);
+  max-width: 520px;
+}
+
+.info-grid a {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  border-bottom: 1px solid var(--gold-border);
+  padding-bottom: 6px;
+}
+
+/* KAPCSOLAT SÁV */
+.contact {
+  background: var(--dark-contact);
+  color: #f4ede4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 65px 10%;
+  background-image: linear-gradient(90deg, rgba(25, 16, 10, .98), rgba(25, 16, 10, .88));
+}
+
+.contact h2 {
+  font: 600 46px / 1 "Cormorant Garamond", serif;
+  margin: 0 0 14px;
+}
+
+.contact p:not(.eyebrow) {
+  max-width: 600px;
+  color: var(--text-soft-dark);
+  line-height: 1.7;
+}
+
+.button-light {
+  background: var(--gold-button);
+  color: var(--white);
+}
+
+.button-light:hover { background: var(--gold-hover); }
+
+/* LÁBLÉC */
+.footer {
+  background: var(--black);
+  color: var(--text-on-dark);
+  padding: 55px 6% 20px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.3fr 1.3fr;
+  gap: 55px;
+  font-size: 14px;
+}
+
+.footer-brand {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+.footer-brand strong {
+  font: 600 25px "Cormorant Garamond", serif;
+  letter-spacing: 4px;
+}
+
+.footer-brand > div:first-child { width: max-content; }
+
+.footer-brand small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-top: -2px;
+  color: var(--gold);
+}
+
+.footer-brand p {
+  grid-column: 1 / -1;
+  color: var(--text-dim-dark);
+  line-height: 1.6;
+  max-width: 310px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.footer h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  margin: 8px 0 18px;
+}
+
+.footer > div:not(.footer-brand):not(.copyright) a {
+  display: block;
+  font-size: 14px;
+  color: var(--text-muted-dark);
+  margin: 10px 0;
+}
+
+.footer > div a:hover { color: var(--gold-hover); }
+
+.footer-follow p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-dim-dark);
+}
+
+.copyright {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line-dark);
+  padding-top: 18px;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* MÉRETEZÉS OLDAL */
+
+.input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  color: var(--gold);
+}
+
+.input-group input {
+  background: var(--dark-input);
+  border: 1px solid var(--line-input);
+  color: var(--white);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus { border-color: var(--gold); }
+
+.size-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.size-table th {
+  background-color: var(--black);
+  color: var(--gold);
+  padding: 12px 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.size-table td {
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--line-light);
+  color: var(--text);
+}
+
+.size-table tbody tr:nth-child(even) { background-color: var(--surface-card); }
+
+.size-table tbody tr:hover { background-color: var(--row-hover); }
+
+/* ÁPOLÁS OLDAL */
+.care-warning-box {
+  background: var(--black);
+  color: var(--text-on-dark);
+  padding: 1.8rem 2rem;
+  border-radius: 6px;
+  margin: 2rem 0;
+  border: 1px solid var(--line-dark);
+  border-left: 4px solid var(--gold);
+}
+
+.care-warning-box h3 {
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.care-warning-box ul {
+  margin: 0.8rem 0 0 1.2rem;
+  padding: 0;
+  color: var(--text-muted-dark);
+}
+
+.care-warning-box li {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.care-card {
+  background: var(--surface-card);
+  border: 1px solid var(--line-light);
+  border-radius: 6px;
+  padding: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.care-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.care-card-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+  display: inline-block;
+}
+
+.care-card h3 {
+  font-size: 1.25rem;
+  color: var(--black);
+  margin-bottom: 0.5rem;
+}
+
+.care-card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* KAPCSOLAT OLDAL */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.contact-card {
+  background: var(--surface-card);
+  border: 1px solid var(--line-light);
+  border-radius: 6px;
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.contact-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--dark-input);
+  color: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.contact-details h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.contact-details p {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--black);
+  margin: 0;
+}
+
+.contact-form-box {
+  background: var(--black);
+  color: var(--text-on-dark);
+  padding: 2rem;
+  border-radius: 6px;
+  border: 1px solid var(--line-dark);
+}
+
+.contact-form-box h3 {
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.contact-form-box p {
+  font-size: 0.95rem;
+  color: var(--text-muted-dark);
+  margin-bottom: 1.5rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.contact-form .input-group textarea {
+  background: var(--dark-input);
+  border: 1px solid var(--line-input);
+  color: var(--white);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: vertical;
+  min-height: 120px;
+  font-family: inherit;
+}
+
+.contact-form .input-group textarea:focus { border-color: var(--gold); }
+
+.contact-form button[type="submit"] {
+  background: var(--gold-button);
+  color: var(--black);
+  border: none;
+  padding: 0.85rem 1.5rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s ease;
+  margin-top: 0.5rem;
+}
+
+.contact-form button[type="submit"]:hover { background: var(--gold-dark); }
+
+/* GYIK – lenyíló kérdések */
+.faq-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+details.faq-item {
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+details.faq-item[open] {
+  background: var(--white);
+  border-color: var(--faq-accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+summary.faq-question {
+  padding: 1.2rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+summary.faq-question::-webkit-details-marker { display: none; }
+
+summary.faq-question::after {
+  content: "▼";
+  font-size: 0.8rem;
+  color: var(--faq-accent);
+  transition: transform 0.2s ease;
+}
+
+details[open] summary.faq-question::after { transform: rotate(180deg); }
+
+details.faq-item.is-closing summary.faq-question::after { transform: none; }
+
+.faq-answer {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  color: var(--text);
+  line-height: 1.7;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+}
+
+.faq-link-btn {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--faq-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.faq-link-btn:hover {
+  text-decoration: underline;
+  color: var(--faq-accent-dark);
+}
+
+/* TERMÉKKÁRTYÁK – kattintható, egérrel kinagyodik */
+a.product-card {
+  display: block;
+  position: relative;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+a.product-card .product-image {
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(36, 24, 17, 0.08);
+  transition: box-shadow 0.25s ease;
+}
+
+a.product-card p { font-size: 11.5px; }
+
+a.product-card:hover,
+a.product-card:focus-visible {
+  transform: scale(1.05);
+  z-index: 2;
+  outline: none;
+}
+
+a.product-card:hover .product-image,
+a.product-card:focus-visible .product-image { box-shadow: 0 14px 30px rgba(36, 24, 17, 0.25); }
+
+@media (hover: none) {
+  a.product-card:active { transform: scale(1.02); }
+}
+
+/* RESZPONZÍV SZABÁLYOK */
+@media (max-width: 1050px) {
+  .site-header { padding: 0 4%; gap: 15px; }
+
+  .brand { min-width: 240px; }
+
+  .nav { gap: 17px; }
+
+  .nav a { font-size: 9px; }
+
+  .socials { display: none; }
+
+  .hero-content { margin-left: 7%; }
+}
+
+@media (max-width: 800px) {
+  .site-header { height: 72px; }
+
+  .brand { min-width: 0; }
+
+  .brand strong { font-size: 21px; }
+
+  .brand small { font-size: 7px; }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: var(--black);
+    padding: 18px 7%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav.open { display: flex; }
+
+  .nav a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line-dark);
+    color: var(--text-muted-dark);
+    transition: color 0.2s ease;
+  }
+
+  .nav a.active {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .hero { min-height: 620px; background-position: 62% center; }
+
+  .hero-content { margin: 0; padding: 50px 8%; }
+
+  .hero h1 { font-size: 62px; }
+
+  .hero-text { font-size: 14px; }
+
+  .section { padding: 50px 7%; }
+
+  .product-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .section-heading h2 { font-size: 31px; }
+
+  .split-section { grid-template-columns: 1fr; }
+
+  .about-photo { min-height: 300px; }
+
+  .about-copy { padding: 55px 9%; }
+
+  .info-grid { grid-template-columns: 1fr; }
+
+  .info-grid article { padding: 55px 9%; }
+
+  .contact { flex-direction: column; align-items: flex-start; padding: 55px 9%; }
+
+  .contact h2 { font-size: 39px; }
+
+  .footer { grid-template-columns: 1fr 1fr; gap: 35px; padding: 45px 7% 20px; }
+
+  .footer-brand,
+  .footer-follow { grid-column: 1 / -1; }
+}
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+
+  .product-grid { grid-template-columns: 1fr; }
+
+  .footer { grid-template-columns: 1fr; }
+
+  .footer-brand,
+  .footer-follow { grid-column: auto; }
+}
+
+/* Közös elemek */
+img { max-width: 100%; }
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.hp { display: none !important; }
+
+.nav-shop { display: none; }
+
+.shop-btn {
+  border-radius: 4px;
+  padding: .4rem .8rem;
+  font-size: .8rem;
+  gap: .4rem;
+  text-decoration: none;
+}
+
+.section.page-narrow { max-width: 800px; margin: 0 auto; padding: 4rem 2rem; }
+
+.section.page-medium { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+
+.section.faq-more { padding-top: 0; }
+
+.section.faq-more .lead { margin-bottom: 0; }
+
+.prose { display: grid; gap: 1.5rem; line-height: 1.8; color: #333; font-size: 1.05rem; }
+
+.prose h3 { font: 600 28px/1.1 "Cormorant Garamond", serif; margin: .5rem 0 0; color: #0d0b09; }
+
+.prose p { margin: 0; }
+
+.lead { font-size: 1.05rem; line-height: 1.8; color: #333; margin: 0 0 2rem; }
+
+.product-card { display: block; }
+
+.product-card .product-image { background-color: #241811; }
+
+.product-card h3 { font-size: 20px; text-transform: none; line-height: 1.2; margin: 12px 0 4px; }
+
+.product-card p { min-height: 1.4em; }
+
+.product-type { font: 500 12px Montserrat, Arial, sans-serif; color: #0d0b09; margin-left: 4px; letter-spacing: .3px; }
+
+.product-grid { row-gap: 36px; }
+
+.contact-inner { max-width: 600px; margin: 0 auto; }
+
+.simple-form { margin-top: 2rem; display: grid; gap: 1rem; text-align: left; }
+
+.simple-form label { display: block; margin-bottom: .3rem; }
+
+.simple-form input,
+.simple-form textarea { width: 100%; padding: .8rem; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+
+.simple-form button { cursor: pointer; border: 0; justify-self: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  * { transition: none !important; }
+}
+
+/* KAPCSOLAT OLDAL – ikonok, e-mail másolás */
+.contact-grid { align-items: stretch; }
+
+.contact-info { height: 100%; }
+
+.contact-info .contact-card { flex: 1; }
+
+.contact-icon {
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(circle at 30% 25%, #2a211a 0%, var(--black) 75%);
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+  box-shadow: inset 0 0 0 3px rgba(196, 162, 126, .08);
+  position: relative;
+  isolation: isolate;
+  transition: color .3s ease, box-shadow .3s ease;
+}
+
+.contact-icon svg { display: block; }
+
+.contact-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity .3s ease;
+}
+
+.contact-card:hover .contact-icon,
+.contact-card:focus-visible .contact-icon {
+  color: var(--black);
+  box-shadow: 0 0 0 4px rgba(196, 162, 126, .18);
+}
+
+.contact-card:hover .contact-icon::before,
+.contact-card:focus-visible .contact-icon::before { opacity: 1; }
+
+button.contact-card {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+}
+
+.contact-details { min-width: 0; }
+
+.contact-details p { overflow-wrap: anywhere; }
+
+.copy-hint {
+  display: block;
+  transition: opacity .28s ease, color .4s ease;
+  margin-top: .25rem;
+  font-size: .75rem;
+  color: var(--gold-dark);
+  letter-spacing: .3px;
+}
+
+.contact-copy.copied { border-color: var(--gold); }
+
+.contact-copy.copied .copy-hint { color: #4d7a3c; font-weight: 600; }
+
+.product-card .product-image { position: relative; overflow: hidden; }
+
+.product-card .product-image.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, #241811 30%, #3a281c 50%, #241811 70%) 0 0 / 200% 100%;
+  animation: img-shimmer 1.4s linear infinite;
+  transition: opacity .6s ease;
+  pointer-events: none;
+}
+
+.product-card .product-image.is-loaded::after { opacity: 0; animation: none; }
+
+.product-card .product-image { transition: box-shadow 0.25s ease; }
+
+@keyframes img-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card .product-image.is-loading::after { animation: none; transition: none; }
+}
+
+/* MÉRETEZÉS OLDAL – új kinézet */
+
+.sz-warn {
+  margin: 0 0 2.2rem;
+  padding: 1rem 1.3rem;
+  background: var(--surface-light);
+  border-left: 3px solid var(--gold-border);
+  border-radius: 0 6px 6px 0;
+  font-size: .95rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.sz-calc {
+  background: var(--black);
+  color: var(--text-on-dark);
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 1.2rem;
+}
+
+.sz-calc-head h3 {
+  font: 600 30px/1.1 "Cormorant Garamond", serif;
+  color: var(--gold);
+  margin: 0 0 .4rem;
+}
+
+.sz-calc-head p { margin: 0 0 1.6rem; font-size: .92rem; color: var(--text-muted-dark); line-height: 1.6; }
+
+.sz-calc-body {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 1rem 1.1rem;
+}
+
+.sz-field { display: flex; flex-direction: column; gap: .45rem; }
+
+.sz-field label { font-size: .8rem; letter-spacing: .6px; text-transform: uppercase; color: var(--gold); }
+
+.sz-field input {
+  background: var(--dark-input);
+  border: 1px solid var(--line-input);
+  color: var(--white);
+  padding: .85rem 1rem;
+  border-radius: 6px;
+  font: 500 1.1rem Montserrat, Arial, sans-serif;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.sz-field input::placeholder { color: var(--text-faint); font-weight: 400; }
+
+.sz-field input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(196, 162, 126, .15); }
+
+.sz-or { color: var(--text-faint); font-size: 1.3rem; padding-bottom: .75rem; }
+
+.sz-result {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: .6rem;
+  padding: 1.1rem 1.4rem;
+  background: var(--dark-input);
+  border: 1px solid var(--line-input);
+  border-radius: 6px;
+}
+
+.sz-result-label { font-size: .8rem; letter-spacing: .6px; text-transform: uppercase; color: var(--text-muted-dark); }
+
+.sz-result-value { font: 600 40px/1 Montserrat, Arial, sans-serif; font-variant-numeric: lining-nums; letter-spacing: -.5px; color: var(--gold); }
+
+.sz-result-value.is-note { font: 500 1rem Montserrat, Arial, sans-serif; color: var(--text-on-dark); }
+
+.sz-more {
+  background: var(--surface-card);
+  border: 1px solid var(--line-light);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sz-more summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 1.05rem 1.3rem;
+  font-weight: 600;
+  color: var(--black);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sz-more summary::-webkit-details-marker { display: none; }
+
+.sz-more summary::after { content: "∨"; color: var(--gold-dark); transition: transform .2s ease; }
+
+.sz-more[open] summary::after { transform: rotate(180deg); }
+
+.sz-more[open] summary { border-bottom: 1px solid var(--line-light); }
+
+.sz-table-wrap { position: relative; max-height: 380px; overflow: auto; }
+
+.sz-more .size-table { font-size: .93rem; }
+
+.sz-more .size-table th { position: sticky; top: 0; z-index: 1; }
+
+.sz-more .size-table td:first-child { font-weight: 600; color: var(--black); }
+
+.sz-more .size-table tr.is-match td { background: var(--gold); color: var(--black); }
+
+.sz-more .size-table tr.is-match td:first-child { font-weight: 700; }
+
+@media (max-width: 760px) {
+  .sz-calc { padding: 1.5rem 1.2rem; }
+
+  .sz-calc-body { grid-template-columns: 1fr; }
+
+  .sz-or { display: none; }
+
+  .sz-result-value { font-size: 34px; }
+}
+
+.button-arrow { transition: transform .3s ease, background-color .3s ease; }
+
+.button-arrow b {
+  display: inline-block;
+  transition: transform .3s ease;
+}
+
+.button-arrow:hover,
+.button-arrow:focus-visible { transform: scale(1.05); }
+
+.button-arrow:hover b,
+.button-arrow:focus-visible b { transform: translateX(6px); }
+
+.button-arrow:hover,
+.button-arrow:focus-visible { background: var(--gold-dark); }
+
+.button-grow { transition: transform .3s ease; }
+
+.button-grow:hover,
+.button-grow:focus-visible {
+  transform: scale(1.05);
+  background: transparent;
+}
+
+.button,
+.text-button,
+.contact-form button[type="submit"],
+.simple-form button { border-radius: 4px; }
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.footer > div.footer-follow .footer-social a.social-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 1px solid var(--gold-border);
+  border-radius: 50%;
+  color: var(--gold);
+  background: transparent;
+  transition: background-color .4s ease, color .4s ease, transform .3s ease, box-shadow .4s ease;
+}
+
+.footer > div.footer-follow .footer-social a.social-icon:hover,
+.footer > div.footer-follow .footer-social a.social-icon:focus-visible {
+  background: var(--gold);
+  color: var(--black);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 4px rgba(196, 162, 126, .15);
+  outline: none;
+}
+
+/* FŐOLDAL – prémium animációk */
+.home .hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--black);
+}
+
+.home .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg,
+      rgba(11, 8, 6, .96) 0%,
+      rgba(18, 11, 7, .78) 38%,
+      rgba(18, 10, 6, .18) 72%,
+      rgba(0, 0, 0, .25)),
+    url("/images/gyuru-5.jpg") center/cover;
+  transform: scale(1.09);
+  animation: heroZoom 2.8s cubic-bezier(.22, .61, .36, 1) forwards;
+}
+
+@media (max-width: 800px) {
+  .home .hero::before { background-position: 62% center; }
+}
+
+@keyframes heroZoom { to { transform: scale(1); } }
+
+.home .hero-content > * {
+  opacity: 0;
+  animation: heroIn .95s cubic-bezier(.22, .61, .36, 1) forwards;
+}
+
+.home .hero-content > :nth-child(1) { animation-delay: .15s; }
+
+.home .hero-content > :nth-child(2) { animation-delay: .3s; }
+
+.home .hero-content > :nth-child(3) { animation-delay: .45s; }
+
+.home .hero-content > :nth-child(4) { animation-delay: .6s; }
+
+.home .hero-content > :nth-child(5) { animation-delay: .75s; }
+
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.home .hero-subtitle span {
+  transform: scaleX(0);
+  animation: lineGrow 1s cubic-bezier(.22, .61, .36, 1) .9s forwards;
+}
+
+.home .hero-subtitle span:first-child { transform-origin: right center; }
+
+.home .hero-subtitle span:last-child { transform-origin: left center; }
+
+@keyframes lineGrow { to { transform: scaleX(1); } }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .9s cubic-bezier(.22, .61, .36, 1), transform .9s cubic-bezier(.22, .61, .36, 1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .hero::before { animation: none; transform: none; }
+
+  .home .hero-content > *,
+  .home .hero-subtitle span { opacity: 1; animation: none; transform: none; }
+
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+.home .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+  border-bottom-color: transparent;
+  transition: background-color .4s ease, border-color .4s ease, box-shadow .4s ease;
+}
+
+.home .site-header.scrolled,
+.home .site-header:has(.nav.open) {
+  background: var(--black);
+  border-bottom-color: rgba(255, 255, 255, .05);
+}
+
+.home .hero {
+  box-sizing: border-box;
+  padding-top: 82px;
+  min-height: max(560px, 100vh);
+  min-height: max(560px, 100svh);
+}
+
+.home .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 170px;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+@media (max-width: 800px) {
+  .home .hero { padding-top: 72px; }
+}
+
+.button-arrow { gap: 12px; }
+
+/* MÉRETEZÉS OLDAL – három módszer */
+
+.sz-substeps { margin: 0 0 1rem; padding-left: 1.3rem; }
+
+.sz-substeps li { padding-left: .3rem; margin-bottom: .5rem; font-size: .96rem; line-height: 1.7; color: var(--text); }
+
+.sz-substeps li::marker { color: var(--gold-dark); font-weight: 600; }
+
+.sz-order { margin: 0 0 2.5rem; font-size: .96rem; line-height: 1.7; }
+
+/* FŐOLDAL – értékelések sáv – kompakt, széles */
+.reviews { background: var(--surface-light); border-top: 1px solid var(--line-beige); border-bottom: 1px solid var(--line-beige); }
+
+.reviews-inner { max-width: var(--max); margin: auto; padding: 34px 6% 38px; }
+
+.reviews-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+
+.reviews-head .eyebrow { margin-bottom: 6px; }
+
+.reviews-head h2 { font: 600 30px "Cormorant Garamond", serif; margin: 0; text-transform: uppercase; letter-spacing: 1px; }
+
+.reviews-tools { display: flex; align-items: center; gap: 1.2rem 1.8rem; flex-wrap: wrap; }
+
+.reviews-score { display: flex; align-items: center; gap: .7rem; font-size: .9rem; color: var(--text); }
+
+.reviews-score strong { font-weight: 600; }
+
+.stars { color: var(--gold-button); letter-spacing: 3px; font-size: 1rem; line-height: 1; }
+
+.reviews-link { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; font-weight: 600; border-bottom: 1px solid var(--gold-border); padding-bottom: 5px; transition: color .2s ease; }
+
+.reviews-link:hover { color: var(--gold-dark); }
+
+.reviews-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.reviews-grid::-webkit-scrollbar { display: none; }
+
+.reviews-grid:focus-visible { outline-offset: 6px; }
+
+.review-card {
+  flex: 0 0 calc((100% - 32px) / 3);
+  min-width: 260px;
+  scroll-snap-align: start;
+  margin: 0;
+  padding: 1rem 1.2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: space-between;
+  gap: .7rem 1rem;
+  background: var(--surface-card);
+  border: 1px solid var(--line-light);
+  border-radius: 6px;
+}
+
+.review-card blockquote { grid-column: 1 / -1; grid-row: 1; margin: 0; font: 500 17px/1.4 "Cormorant Garamond", serif; color: var(--black); }
+
+.review-card figcaption { grid-column: 1; grid-row: 2; align-self: center; font-size: .72rem; letter-spacing: .6px; text-transform: uppercase; color: var(--text-muted); }
+
+.review-card .stars { grid-column: 2; grid-row: 2; align-self: center; font-size: .85rem; letter-spacing: 2px; }
+
+.reviews-nav { display: flex; gap: 8px; }
+
+.reviews-arrow {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--gold-border); background: transparent; color: var(--gold-dark);
+  font: 400 16px/1 Montserrat, Arial, sans-serif; cursor: pointer;
+  transition: background-color .3s ease, color .3s ease, opacity .3s ease;
+}
+
+.reviews-arrow:hover:not(:disabled) { background: var(--gold-button); border-color: var(--gold-button); color: var(--white); }
+
+.reviews-arrow:disabled { opacity: .35; cursor: default; }
+
+@media (max-width: 800px) {
+  .reviews-inner { padding: 30px 7% 32px; }
+
+  .reviews-head h2 { font-size: 26px; }
+
+  .review-card { flex-basis: 85%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-grid { scroll-behavior: auto; }
+}
+
+.reviews-grid { position: relative; cursor: grab; }
+
+.reviews-grid.is-dragging { cursor: grabbing; user-select: none; }
+
+.reviews-arrow:disabled { opacity: 1; cursor: pointer; }
+
+/* RÓLAM OLDAL – új kinézet */
+.section.about-page { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem 4.5rem; }
+
+.about-lead { max-width: 640px; font-size: 1.15rem; margin-bottom: 2rem; }
+
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; margin-bottom: 4rem; }
+
+.story.reverse .story-photo { order: 2; }
+
+.story-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  background: var(--dark-input) center/cover no-repeat;
+  box-shadow: 0 14px 34px rgba(36, 24, 17, .18);
+}
+
+.story-photo.photo-1 { background-image: url("/images/medal.jpg"); }
+
+.story-photo.photo-2 { background-image: url("/images/elso-gyuru.jpg"); }
+
+.story-photo.photo-3 { background-image: url("/images/bentwood-gyuruk.jpg"); }
+
+.story-n { display: block; font: 600 56px/.9 "Cormorant Garamond", serif; color: var(--gold-button); margin-bottom: .8rem; }
+
+.story-copy .eyebrow { margin-bottom: 10px; }
+
+.story-copy h3 { font: 600 34px/1.1 "Cormorant Garamond", serif; color: var(--black); margin: 0 0 1.1rem; }
+
+.story-copy p:not(.eyebrow) { margin: 0 0 .9rem; font-size: .97rem; line-height: 1.8; color: var(--text); }
+
+.story-copy em { color: var(--gold-dark); }
+
+.about-link { color: var(--gold-dark); font-weight: 600; border-bottom: 1px solid var(--gold-border); }
+
+.about-link:hover { color: var(--black); }
+
+.about-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; flex-wrap: wrap;
+  margin-top: 1rem; padding: 2rem 2.2rem;
+  background: var(--surface-beige); border-radius: 8px;
+}
+
+.about-cta h3 { font: 600 30px/1.1 "Cormorant Garamond", serif; color: var(--black); margin: 0 0 .4rem; }
+
+.about-cta p { margin: 0; color: var(--text-muted); }
+
+.about-cta-actions { display: flex; align-items: center; gap: 1.6rem; flex-wrap: wrap; }
+
+@media (max-width: 800px) {
+  .section.about-page { padding: 3rem 1.4rem 3.5rem; }
+
+  .story { grid-template-columns: 1fr; gap: 1.4rem; margin-bottom: 3rem; }
+
+  .story.reverse .story-photo { order: 0; }
+
+  .story-n { font-size: 44px; }
+
+  .story-copy h3 { font-size: 29px; }
+
+  .about-cta { padding: 1.6rem 1.4rem; }
+}
+
+/* MÉRETEZÉS OLDAL – a Rólam oldal elrendezésével */
+.story-photo.photo-m1 { background-image: url("/images/meretezes-1.jpg"); }
+
+.story-photo.photo-m2 { background-image: url("/images/meretezes-2.jpg"); }
+
+.story-photo.photo-m3 { background-image: url("/images/meretezes-3.jpg"); }
+
+.story-copy p.sz-small { font-size: .86rem; color: var(--text-muted); }
+
+.story-copy .sz-substeps { margin: .8rem 0 1rem; }
+
+.sz .sz-order { margin: 1.2rem 0 0; }
+
+@media (min-width: 761px) {
+  .sz-calc-body { grid-template-columns: 1fr auto 1fr minmax(200px, .8fr); align-items: end; }
+
+  .sz-result { grid-column: auto; margin-top: 0; flex-direction: column; align-items: flex-start; gap: .35rem; }
+}
+
+.sz-unit { text-transform: none; letter-spacing: 0; }
+
+@media (max-width: 800px) {
+  .nav a { font-size: 16px; letter-spacing: 1px; padding: 16px 0; }
+
+  .menu-toggle { font-size: 28px; padding: 6px 4px; }
+}
+
+a.product-card.reveal { transition: opacity .9s cubic-bezier(.22, .61, .36, 1), transform .9s cubic-bezier(.22, .61, .36, 1); }
+
+/* GÖRGETÉSRE MEGJELENŐ ELEMEK – villanásmentes */
+html.js-anim :is(
+  .section-heading, .product-card, .about-lead, .story-photo, .story-copy > *,
+  .about-cta, .sz-calc, .sz-more, .sz-order, .sz-important,
+  .reviews-head, .reviews-grid, .about-copy > *, .info-grid article > *,
+  .care-card, .care-warning-box, .contact-form-box
+):not(.rv-done) {
+  transition: opacity var(--rv-t, .9s) cubic-bezier(.22, .61, .36, 1), transform var(--rv-t, .9s) cubic-bezier(.22, .61, .36, 1);
+  transition-delay: var(--rv-d, 0ms);
+}
+
+html.js-anim :is(
+  .section-heading, .product-card, .about-lead, .story-photo, .story-copy > *,
+  .about-cta, .sz-calc, .sz-more, .sz-order, .sz-important,
+  .reviews-head, .reviews-grid, .about-copy > *, .info-grid article > *,
+  .care-card, .care-warning-box, .contact-form-box
+):not(.rv-done):not(.in) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+html.js-anim .product-card .product-image:not(.is-loaded) { background-size: 0 0 !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: .28s; }
+}
+
+html.rv-fast { --rv-t: .65s; }
+
+.sz .sz-important {
+  text-align: center;
+  max-width: 720px;
+  margin: 4rem auto 2rem;
+  padding: 3.5rem 1rem 3rem;
+  border-top: 1px solid var(--line-beige);
+}
+
+.sz .sz-important h3 {
+  font: 600 clamp(44px, 6vw, 64px)/1 "Cormorant Garamond", serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--black);
+  margin: 0 0 1.6rem;
+}
+
+.sz .sz-important h3::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--gold-border);
+  margin: 1.4rem auto 0;
+}
+
+.sz .sz-important p { margin: 0 0 1rem; font-size: 1.1rem; line-height: 1.85; color: var(--text); }
+
+.sz .sz-important p:last-child { margin-bottom: 0; font-size: 1rem; color: var(--text-muted); }
+
+.sz .sz-important a { color: var(--gold-dark); font-weight: 600; border-bottom: 1px solid var(--gold-border); white-space: nowrap; }
+
+.sz .sz-important a:hover { color: var(--black); }
+
+.sz-calc { scroll-margin-top: 110px; }
+
+.story-head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.2rem; }
+
+.story-head .story-n {
+  font: 600 42px/1 Montserrat, Arial, sans-serif;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -1px;
+  margin: 0;
+  padding-right: 1.1rem;
+  border-right: 1px solid var(--line-beige);
+}
+
+.story-head .eyebrow { margin: 0 0 6px; }
+
+.story-head h3 { margin: 0; }
+
+@media (max-width: 800px) {
+  .story-head { gap: .8rem; }
+
+  .story-head .story-n { font-size: 32px; padding-right: .8rem; }
+}
+
+/* MOBIL JAVÍTÁSOK */
+html { -webkit-text-size-adjust: 100%; }
+
+@media (max-width: 1050px) {
+  .nav a.nav-shop { display: block; color: var(--gold); }
+}
+
+@media (max-width: 800px) {
+  body { font-size: 15px; }
+
+  .nav { max-height: calc(100vh - 72px); overflow-y: auto; }
+
+  .nav a.nav-shop { border-bottom: 0; margin-top: 4px; }
+
+  .section-heading { flex-wrap: wrap; align-items: flex-start; gap: 10px 20px; margin-bottom: 22px; }
+
+  .section-heading > a { font-size: 11px; border-bottom: 1px solid var(--gold-border); padding-bottom: 4px; }
+
+  .hero h1 { font-size: clamp(38px, 12vw, 62px); letter-spacing: 2px; line-height: .95; }
+
+  .hero-subtitle { font-size: 15px; letter-spacing: 3px; gap: 12px; margin: 16px 0 22px; }
+
+  .hero-subtitle span { width: 28px; }
+
+  .hero-text { font-size: 15px; line-height: 1.7; }
+
+  .home .hero::before {
+    background:
+      linear-gradient(180deg, rgba(11, 8, 6, .72) 0%, rgba(11, 8, 6, .55) 45%, rgba(11, 8, 6, .88) 100%),
+      url("/images/gyuru-5.jpg") 62% center / cover;
+  }
+
+  .about-photo { min-height: 260px; }
+
+  .about-copy h2 { font-size: 32px; }
+
+  .info-grid h2 { font-size: 28px; }
+
+  .info-grid a { font-size: 11px; }
+
+  .review-card { flex-basis: 88%; }
+
+  .review-card blockquote { font-size: 18px; }
+
+  .story-photo { aspect-ratio: 16 / 10; }
+
+  .story-copy p:not(.eyebrow) { font-size: 1rem; line-height: 1.75; }
+
+  .about-lead { font-size: 1.05rem; }
+
+  .sz .sz-important { margin: 2.5rem auto 1rem; padding: 2.5rem .5rem 2rem; }
+
+  .sz .sz-important h3 { font-size: clamp(36px, 10vw, 48px); }
+
+  .sz .sz-important p { font-size: 1rem; }
+
+  .about-cta-actions { width: 100%; flex-direction: column; align-items: stretch; gap: 1rem; }
+
+  .about-cta-actions .button { justify-content: center; }
+
+  .about-cta-actions .about-link { align-self: center; }
+
+  .footer a { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 560px) {
+  .footer { grid-template-columns: 1fr; gap: 28px; }
+
+  .footer-brand,
+  .footer-follow { grid-column: auto; }
+}
+
+@media (max-width: 480px) {
+  .hero-actions { width: 100%; align-items: stretch; gap: 12px; }
+
+  .hero-actions .button { justify-content: center; padding: 16px 24px; }
+
+  .product-grid { grid-template-columns: 1fr 1fr; gap: 14px; row-gap: 26px; }
+
+  .product-card h3 { font-size: 16px; }
+
+  .product-type { display: block; margin: 3px 0 0; }
+
+  a.product-card p { font-size: 11px; line-height: 1.4; }
+
+  .product-card > strong { font-size: 12px; }
+}
+
+@media (hover: none) {
+  a.product-card:hover,
+  a.product-card:focus-visible { transform: none; z-index: auto; }
+
+  a.product-card:hover .product-image { box-shadow: 0 1px 4px rgba(36, 24, 17, .08); }
+
+  a.product-card:active { transform: scale(.98); }
+
+  .reviews-nav { display: none; }
+}
+
+/* OLDALBETÖLTÉSKOR ELŐTŰNŐ TARTALOM */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+.page-fade { animation: pageIn .7s cubic-bezier(.22, .61, .36, 1) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-fade { animation: none; }
+}
+
+html.js-anim .rv:not(.rv-done) {
+  transition: opacity var(--rv-t, .9s) cubic-bezier(.22, .61, .36, 1), transform var(--rv-t, .9s) cubic-bezier(.22, .61, .36, 1);
+  transition-delay: var(--rv-d, 0ms);
+}
+
+html.js-anim .rv:not(.rv-done):not(.in) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.form-note { margin: 0; font-size: .8rem; line-height: 1.6; color: var(--text-muted-dark); }
+
+.contact-form .form-note { margin-top: .2rem; font-size: .8rem; }
+
+.simple-form .form-note { color: var(--text-muted); }
+
+.form-note a { color: var(--gold); border-bottom: 1px solid var(--gold-border); }
+
+.simple-form .form-note a { color: var(--gold-dark); }
+
+.form-note a:hover { color: var(--gold-hover); }
+
+#adatkezeles { scroll-margin-top: 100px; }
+
+/* Apróságok */
+.footer-social { flex-wrap: wrap; }
+@media (min-width: 901px) { .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.product-card.inactive { pointer-events: none; cursor: default; }
+.story-copy em.quote { font-style: italic; font-weight: 500; color: #b5651d; }
