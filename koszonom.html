@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0a08">
   <meta name="robots" content="noindex">
-  <meta name="description" content="Használati tanácsok és elérhetőségek a MedalElon ékszeredhez.">
+  <meta name="description" content="Használati tanácsok és elérhetőségek.">
   <meta property="og:title" content="Köszönöm a vásárlást! - MedalElon">
-  <meta property="og:description" content="Használati tanácsok és elérhetőségek a MedalElon ékszeredhez.">
+  <meta property="og:description" content="Használati tanácsok és elérhetőségek.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="hu_HU">
   <title>Köszönöm a vásárlást! - MedalElon</title>
@@ -26,7 +26,7 @@
     .home .hero-subtitle { justify-content: center; }
     .home .hero-text { margin-left: auto; margin-right: auto; }
     #apolas { scroll-margin-top: 72px; }
-    .scroll-hint { position: fixed; z-index: 15; right: 5.5%; bottom: 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .8px; color: var(--gold); transition: opacity .4s ease, visibility .4s; }
+    .scroll-hint { background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; position: fixed; z-index: 15; right: 5.5%; bottom: 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .8px; color: var(--gold); transition: opacity .4s ease, visibility .4s; }
     .scroll-hint svg { box-sizing: content-box; padding: 12px; border: 1px solid var(--gold-border); border-radius: 50%; animation: nudge 1.8s ease-in-out infinite; }
     .scroll-hint.is-hidden { opacity: 0; visibility: hidden; }
     @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
@@ -189,18 +189,18 @@
 
     <div class="sz-important">
       <h3>Köszönöm</h3>
-      <p>Ha elégedett vagy az ékszereddel, nagyon örülnék egy <a href="https://www.meska.hu/shop/medalelon" target="_blank" rel="noopener">értékelésnek a Meskán</a>. Ezt a "Profilom" -> "Vásárlásaim" menüpontban, az "Értékelem a vásárlást" gombra kattintva tudod megtenni.</p>
-      <p>Maradjunk kapcsolatban: <a href="https://instagram.com/medal.elon" target="_blank" rel="noopener">Instagramon</a>, a <a href="https://www.facebook.com/MedalElon" target="_blank" rel="noopener">Facebookon</a> és a <a href="https://www.youtube.com/@MedalElon" target="_blank" rel="noopener">YouTube-on</a> is metalálsz!</p>
+      <p>Ha elégedett vagy az ékszereddel, nagyon örülnék egy <a href="https://www.meska.hu/Purchases" target="_blank" rel="noopener">értékelésnek a Meskán</a>. Ezt a "Profilom" -> "Vásárlásaim" menüpontban, az "Értékelem a vásárlást" gombra kattintva tudod megtenni.</p>
+      <p>Maradjunk kapcsolatban: <a href="https://instagram.com/medal.elon" target="_blank" rel="noopener">Instagramon</a>, a <a href="https://www.facebook.com/MedalElon" target="_blank" rel="noopener">Facebookon</a> és a <a href="https://www.youtube.com/@MedalElon" target="_blank" rel="noopener">YouTube-on</a>.</p>
       <p style="margin-top:2rem"><a class="button button-primary button-arrow" style="color:#fff;border:0" href="/">Tovább a kezdőoldalra <b>→</b></a></p>
     </div>
 
   </section>
 </main>
 
-<a class="scroll-hint" href="#apolas" aria-label="Görgess lejjebb">
+<button type="button" class="scroll-hint" aria-label="Görgess lejjebb">
   <span>Görgess le</span>
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
-</a>
+</button>
 
 <footer class="footer">
   <div class="footer-brand">
@@ -262,8 +262,10 @@
       timer = setTimeout(show, IDLE);
     }
 
-    hint.addEventListener('click', e => {
-      e.preventDefault();
+    // ha valaki a régi, #apolas végű címen nyitja meg, a címsorból eltűnik
+    if (location.hash === '#apolas') history.replaceState(null, '', location.pathname + location.search);
+
+    hint.addEventListener('click', () => {
       if (window.scrollY <= 80) document.getElementById('apolas').scrollIntoView();
       else window.scrollBy(0, window.innerHeight * 0.75);
     });
