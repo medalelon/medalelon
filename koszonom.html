@@ -26,12 +26,29 @@
     .home .hero-subtitle { justify-content: center; }
     .home .hero-text { margin-left: auto; margin-right: auto; }
     #apolas { scroll-margin-top: 72px; }
-    .scroll-hint { position: absolute; right: 5.5%; bottom: 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .8px; color: var(--gold); transition: opacity .4s ease, visibility .4s; }
-    .scroll-hint svg { box-sizing: content-box; padding: 12px; border: 1px solid var(--gold-border); border-radius: 50%; animation: nudge 1.8s ease-in-out infinite; }
+    .scroll-hint { position: fixed; z-index: 15; right: 28px; bottom: 28px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .8px; color: var(--gold); transition: opacity .4s ease, visibility .4s; }
+    .scroll-hint span { padding: 4px 10px; border-radius: 20px; background: var(--black); }
+    .scroll-hint svg { box-sizing: content-box; padding: 12px; background: var(--black); border: 1px solid var(--gold-border); border-radius: 50%; animation: nudge 1.8s ease-in-out infinite; }
     .scroll-hint.is-hidden { opacity: 0; visibility: hidden; }
-    @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
+    @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
     @media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } }
-    @media (max-width: 800px) { .scroll-hint { right: 16px; bottom: 16px; } .scroll-hint span { display: none; } }
+    @media (max-width: 800px) { .scroll-hint { right: 14px; bottom: 14px; } .scroll-hint span { display: none; } }
+
+    .problem { max-width: 600px; margin: 4rem auto 0; }
+    .problem .section-heading h2 { font-size: clamp(28px, 5vw, 34px); }
+    .problem-lead { font-size: .97rem; line-height: 1.8; margin: 0 0 1.5rem; }
+    .problem .contact-form-box { padding: 1.6rem 1.8rem; border-radius: 8px; }
+    .problem .contact-form-box h3 { font-size: 1.45rem; margin: 0 0 .3rem; }
+    .problem .contact-form-box > p { font-size: .85rem; margin: 0 0 1.1rem; }
+    .problem .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+    .problem .contact-form > :not(.input-group), .problem .input-group:has(textarea) { grid-column: 1 / -1; }
+    .problem .input-group { min-width: 0; gap: .3rem; }
+    .problem .input-group label { font-size: .75rem; }
+    .problem .input-group input, .problem .input-group textarea { width: 100%; padding: .6rem .8rem; font-size: .9rem; }
+    .problem .input-group textarea { min-height: 90px; }
+    .problem .contact-form button[type="submit"] { justify-self: start; margin: 0; padding: .7rem 1.3rem; font-size: .85rem; }
+    .problem .form-note { font-size: .72rem; }
+    @media (max-width: 560px) { .problem .contact-form { grid-template-columns: 1fr; } .problem .input-group { grid-column: 1 / -1; } .problem .contact-form-box { padding: 1.3rem 1.1rem; } .problem .input-group input, .problem .input-group textarea { font-size: 16px; } }
   </style>
 </head>
 <body class="home">
@@ -69,10 +86,6 @@
       <div class="hero-subtitle"><span></span> MEDALELON <span></span></div>
       <p class="hero-text">Remélem, sok örömöd telik majd az új ékszeredben. Minden darabot kézzel, gondosan készítek – jó viselést kívánok!</p>
     </div>
-    <a class="scroll-hint" href="#apolas" aria-label="Görgess le az ápolási tanácsokhoz">
-      <span>Görgess le</span>
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
-    </a>
   </section>
 
   <section class="section about-page sz" id="apolas">
@@ -144,32 +157,25 @@
       </ul>
     </div>
 
-    <details class="sz-more">
-      <summary>Mit tegyek, ha valami nincs rendben?</summary>
-      <div class="sz-table-wrap">
-        <table class="size-table">
-          <thead><tr><th>Mit tapasztalsz?</th><th>Teendő</th></tr></thead>
-          <tbody>
-            <tr><td>Nem jó a méret</td><td>Írj, és megbeszéljük a lehetőségeket. A bentwood gyűrűk mérete utólag nem módosítható.</td></tr>
-            <tr><td>Kopik a lakk</td><td>A gyűrű felülete újralakkozható, így visszanyerheti eredeti fényét.</td></tr>
-            <tr><td>Sötétedik a fém</td><td>Ez a réz természetes oxidációja. Tisztán fém gyűrűnél az ápolókendő segít.</td></tr>
-            <tr><td>Megsérült az ékszer</td><td>Ne próbáld otthon javítani. Írd le, mi történt, és megnézem, mit tehetünk.</td></tr>
-          </tbody>
-        </table>
+    <div class="problem">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">SEGÍTSÉG</p>
+          <h2>Probléma van a termékkel?</h2>
+        </div>
       </div>
-    </details>
 
-    <p class="sz-warn sz-order"><strong>Kérdésed van a rendeléseddel kapcsolatban?</strong> Írj az alábbi űrlapon, és add meg, melyik ékszerről van szó. Fotót e-mailben küldhetsz a <a class="about-link" href="mailto:shop.medalelon@gmail.com">shop.medalelon@gmail.com</a> címre.</p>
+      <p class="rv problem-lead">Ha a gyűrű mérete nem megfelelő, a felülete megsérült vagy bármi egyéb gondod akadt, keress bátran – közösen megoldjuk! Ha a lakkréteg idővel megkopik, a gyűrű felülete újralakkozható, így visszanyeri eredeti fényét.</p>
 
-    <div class="contact-form-box" id="uzenet" style="margin-top:2.5rem">
-      <h3>Írj üzenetet!</h3>
-      <p>Töltsd ki az űrlapot, és e-mailben válaszolok.</p>
+      <div class="contact-form-box" id="uzenet">
+        <h3>Írj üzenetet!</h3>
+        <p>Töltsd ki az alábbi űrlapot, és hamarosan felveszem veled a kapcsolatot.</p>
 
       <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="384cf272-97f1-4b14-baa4-8d96bd11c7f6">
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="redirect" value="https://medalelon.hu/koszonom">
-        <input type="hidden" name="subject" value="Kérdés vásárlás után">
+        <input type="hidden" name="subject" value="Probléma a termékkel">
 
         <div class="input-group">
           <label for="name">Név</label>
@@ -183,23 +189,29 @@
 
         <div class="input-group">
           <label for="message">Üzenet</label>
-          <textarea id="message" name="message" required placeholder="Miben segíthetek? (pl. méret, sérülés, ápolás...)"></textarea>
+          <textarea id="message" name="message" required placeholder="Mi a probléma a termékkel? (pl. méret, sérülés, felületi hiba...)"></textarea>
         </div>
 
         <button type="submit">Üzenet elküldése →</button>
         <p class="form-note">Az üzenet elküldésével tudomásul veszed és elfogadod az <a href="/impresszum#adatkezeles">Adatkezelési tájékoztatóban</a> foglaltakat.</p>
       </form>
+      </div>
     </div>
 
     <div class="sz-important">
       <h3>Köszönöm</h3>
-      <p>Ha elégedett vagy az ékszereddel, nagyon örülnék egy <a href="https://www.meska.hu/shop/medalelon" target="_blank" rel="noopener">értékelésnek a Meskán</a>. Ez sokat segít egy kis műhelynek.</p>
-      <p>A legújabb darabokat megtalálod az <a href="https://instagram.com/medal.elon" target="_blank" rel="noopener">Instagramon</a>, a <a href="https://www.facebook.com/MedalElon" target="_blank" rel="noopener">Facebookon</a> és a <a href="https://www.youtube.com/@MedalElon" target="_blank" rel="noopener">YouTube-on</a>.</p>
+      <p>Ha elégedett vagy az ékszereddel, nagyon örülnék egy <a href="https://www.meska.hu/shop/medalelon" target="_blank" rel="noopener">értékelésnek a Meskán</a>. Ezt a "Profilom" -> "Vásárlásaim" menüpontban, az "Értékelem a vásárlást" gombra kattintva tudod megtenni.</p>
+      <p>Maradjunk kapcsolatban: <a href="https://instagram.com/medal.elon" target="_blank" rel="noopener">Instagramon</a>, a <a href="https://www.facebook.com/MedalElon" target="_blank" rel="noopener">Facebookon</a> és a <a href="https://www.youtube.com/@MedalElon" target="_blank" rel="noopener">YouTube-on</a>.</p>
       <p style="margin-top:2rem"><a class="button button-primary button-arrow" style="color:#fff;border:0" href="/">Tovább a kezdőoldalra <b>→</b></a></p>
     </div>
 
   </section>
 </main>
+
+<a class="scroll-hint" href="#apolas" aria-label="Görgess lejjebb">
+  <span>Görgess le</span>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+</a>
 
 <footer class="footer">
   <div class="footer-brand">
@@ -241,15 +253,33 @@
 <script src="/reveal.js"></script>
 
 <script>
-  // A fejléc görgetéskor kap hátteret, a nyíl pedig eltűnik
+  // A fejléc görgetéskor kap hátteret; a nyíl eltűnik, majd tétlenség után visszajön
   (function () {
     const header = document.querySelector('.site-header');
     const hint = document.querySelector('.scroll-hint');
-    const update = () => {
+    const end = document.querySelector('.sz-important');
+    const IDLE = 6000; // ennyi ezredmásodperc után jelenik meg újra
+    let timer;
+
+    const atEnd = () => end.getBoundingClientRect().top < window.innerHeight * 0.7;
+    const typing = () => !!document.activeElement.closest('form');
+    const show = () => hint.classList.toggle('is-hidden', atEnd() || typing());
+
+    function update() {
       header.classList.toggle('scrolled', window.scrollY > 20);
-      hint.classList.toggle('is-hidden', window.scrollY > 80);
-    };
+      clearTimeout(timer);
+      if (window.scrollY <= 80) { show(); return; }
+      hint.classList.add('is-hidden');
+      timer = setTimeout(show, IDLE);
+    }
+
+    hint.addEventListener('click', e => {
+      e.preventDefault();
+      if (window.scrollY <= 80) document.getElementById('apolas').scrollIntoView();
+      else window.scrollBy(0, window.innerHeight * 0.75);
+    });
     window.addEventListener('scroll', update, { passive: true });
+    ['focusin', 'focusout', 'input', 'pointerdown'].forEach(ev => document.addEventListener(ev, e => { if (!hint.contains(e.target)) update(); }));
     update();
   })();
 </script>
