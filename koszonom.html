@@ -26,29 +26,12 @@
     .home .hero-subtitle { justify-content: center; }
     .home .hero-text { margin-left: auto; margin-right: auto; }
     #apolas { scroll-margin-top: 72px; }
-    .scroll-hint { position: fixed; z-index: 15; right: 28px; bottom: 28px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .8px; color: var(--gold); transition: opacity .4s ease, visibility .4s; }
-    .scroll-hint span { padding: 4px 10px; border-radius: 20px; background: var(--black); }
-    .scroll-hint svg { box-sizing: content-box; padding: 12px; background: var(--black); border: 1px solid var(--gold-border); border-radius: 50%; animation: nudge 1.8s ease-in-out infinite; }
+    .scroll-hint { position: fixed; z-index: 15; right: 5.5%; bottom: 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .8px; color: var(--gold); transition: opacity .4s ease, visibility .4s; }
+    .scroll-hint svg { box-sizing: content-box; padding: 12px; border: 1px solid var(--gold-border); border-radius: 50%; animation: nudge 1.8s ease-in-out infinite; }
     .scroll-hint.is-hidden { opacity: 0; visibility: hidden; }
-    @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+    @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
     @media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } }
-    @media (max-width: 800px) { .scroll-hint { right: 14px; bottom: 14px; } .scroll-hint span { display: none; } }
-
-    .problem { max-width: 600px; margin: 4rem auto 0; }
-    .problem .section-heading h2 { font-size: clamp(28px, 5vw, 34px); }
-    .problem-lead { font-size: .97rem; line-height: 1.8; margin: 0 0 1.5rem; }
-    .problem .contact-form-box { padding: 1.6rem 1.8rem; border-radius: 8px; }
-    .problem .contact-form-box h3 { font-size: 1.45rem; margin: 0 0 .3rem; }
-    .problem .contact-form-box > p { font-size: .85rem; margin: 0 0 1.1rem; }
-    .problem .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
-    .problem .contact-form > :not(.input-group), .problem .input-group:has(textarea) { grid-column: 1 / -1; }
-    .problem .input-group { min-width: 0; gap: .3rem; }
-    .problem .input-group label { font-size: .75rem; }
-    .problem .input-group input, .problem .input-group textarea { width: 100%; padding: .6rem .8rem; font-size: .9rem; }
-    .problem .input-group textarea { min-height: 90px; }
-    .problem .contact-form button[type="submit"] { justify-self: start; margin: 0; padding: .7rem 1.3rem; font-size: .85rem; }
-    .problem .form-note { font-size: .72rem; }
-    @media (max-width: 560px) { .problem .contact-form { grid-template-columns: 1fr; } .problem .input-group { grid-column: 1 / -1; } .problem .contact-form-box { padding: 1.3rem 1.1rem; } .problem .input-group input, .problem .input-group textarea { font-size: 16px; } }
+    @media (max-width: 800px) { .scroll-hint { right: 16px; bottom: 16px; } .scroll-hint span { display: none; } }
   </style>
 </head>
 <body class="home">
@@ -88,7 +71,7 @@
     </div>
   </section>
 
-  <section class="section about-page sz" id="apolas">
+  <section class="section about-page sz" id="apolas" style="padding-bottom:0">
 
     <div class="section-heading">
       <div>
@@ -157,19 +140,23 @@
       </ul>
     </div>
 
-    <div class="problem">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow dark">SEGÍTSÉG</p>
-          <h2>Probléma van a termékkel?</h2>
-        </div>
+  </section>
+
+  <section class="section" style="max-width: 900px; margin: 0 auto; padding: 2rem 2rem 2rem;">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow dark">SEGÍTSÉG</p>
+        <h2>Probléma van a termékkel?</h2>
       </div>
+    </div>
 
-      <p class="rv problem-lead">Ha a gyűrű mérete nem megfelelő, a felülete megsérült vagy bármi egyéb gondod akadt, keress bátran – közösen megoldjuk! Ha a lakkréteg idővel megkopik, a gyűrű felülete újralakkozható, így visszanyeri eredeti fényét.</p>
+    <p class="rv" style="font-size: 1.05rem; line-height: 1.8; color: #333; margin-bottom: 1.5rem;">
+      Ha a gyűrű mérete nem megfelelő, a felülete megsérült vagy bármi egyéb gondod akadt, keress bátran – közösen megoldjuk! Ha a lakkréteg idővel megkopik, a gyűrű felülete újralakkozható, így visszanyeri eredeti fényét.
+    </p>
 
-      <div class="contact-form-box" id="uzenet">
-        <h3>Írj üzenetet!</h3>
-        <p>Töltsd ki az alábbi űrlapot, és hamarosan felveszem veled a kapcsolatot.</p>
+    <div class="contact-form-box">
+      <h3>Írj üzenetet!</h3>
+      <p>Töltsd ki az alábbi űrlapot, és hamarosan felveszem veled a kapcsolatot.</p>
 
       <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="384cf272-97f1-4b14-baa4-8d96bd11c7f6">
@@ -195,13 +182,15 @@
         <button type="submit">Üzenet elküldése →</button>
         <p class="form-note">Az üzenet elküldésével tudomásul veszed és elfogadod az <a href="/impresszum#adatkezeles">Adatkezelési tájékoztatóban</a> foglaltakat.</p>
       </form>
-      </div>
     </div>
+  </section>
+
+  <section class="section about-page sz" style="padding-top:0">
 
     <div class="sz-important">
       <h3>Köszönöm</h3>
       <p>Ha elégedett vagy az ékszereddel, nagyon örülnék egy <a href="https://www.meska.hu/shop/medalelon" target="_blank" rel="noopener">értékelésnek a Meskán</a>. Ezt a "Profilom" -> "Vásárlásaim" menüpontban, az "Értékelem a vásárlást" gombra kattintva tudod megtenni.</p>
-      <p>Maradjunk kapcsolatban: <a href="https://instagram.com/medal.elon" target="_blank" rel="noopener">Instagramon</a>, a <a href="https://www.facebook.com/MedalElon" target="_blank" rel="noopener">Facebookon</a> és a <a href="https://www.youtube.com/@MedalElon" target="_blank" rel="noopener">YouTube-on</a>.</p>
+      <p>Maradjunk kapcsolatban: <a href="https://instagram.com/medal.elon" target="_blank" rel="noopener">Instagramon</a>, a <a href="https://www.facebook.com/MedalElon" target="_blank" rel="noopener">Facebookon</a> és a <a href="https://www.youtube.com/@MedalElon" target="_blank" rel="noopener">YouTube-on</a> is metalálsz!</p>
       <p style="margin-top:2rem"><a class="button button-primary button-arrow" style="color:#fff;border:0" href="/">Tovább a kezdőoldalra <b>→</b></a></p>
     </div>
 
@@ -210,7 +199,7 @@
 
 <a class="scroll-hint" href="#apolas" aria-label="Görgess lejjebb">
   <span>Görgess le</span>
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
 </a>
 
 <footer class="footer">
